@@ -1,0 +1,18 @@
+
+name: Windows Worker
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Start Windows
+        run: |
+          Write-Host "Windows Worker Started"
+          Get-ComputerInfo | Select-Object WindowsProductName
+          Write-Host "Ready"
+        shell: powershell
+        
